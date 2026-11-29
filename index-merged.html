@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Lyrish</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#ffe4ec;--paper:#fffafc;--ink:#4a1d31;--soft:#8d4d66;--pink:#d62f66;--on-pink:#fff;--pink-soft:#ff9bb9;--note:#ffc2d4;--tape:rgba(255,120,160,.45);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#2b1020;--paper:#3d1a2e;--ink:#ffe9f0;--soft:#e3a9bf;--pink:#ff7aa5;--on-pink:#2b1020;--pink-soft:#8a3a5a;--note:#7a2e4d;--tape:rgba(255,122,165,.4);color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:0 22px 90px}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0}
+.hero{padding:64px 0 24px}
+.hero h1{font-size:clamp(34px,9vw,50px);line-height:1.1}
+.since{font:400 clamp(24px,6.5vw,32px)/1.45 "Young Serif",Georgia,serif;margin:26px 0 8px}
+.since b{color:var(--pink);font-weight:400;font-variant-numeric:tabular-nums}
+.total{color:var(--soft);margin:0}
+h2{font-size:30px;margin:68px 0 6px}
+.hint{margin:0 0 30px;color:var(--soft)}
+button{font:600 16px Figtree,sans-serif;cursor:pointer;border:0;border-radius:999px;padding:11px 24px;background:var(--pink);color:var(--on-pink)}
+button.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--pink-soft)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.mem{position:relative;background:var(--paper);padding:26px 18px 20px;margin:0 0 40px;box-shadow:5px 6px 0 var(--pink-soft)}
+.mem.t1{transform:rotate(-1.3deg)}
+.mem.t2{transform:rotate(1.1deg)}
+.mem.open{transform:none}
+.tl{position:relative;padding-left:36px}
+.tl::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:3px;background:var(--pink-soft);opacity:.55}
+.tl-fill{position:absolute;left:7px;top:0;width:3px;height:0;background:var(--pink)}
+.step{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.step.in{opacity:1;transform:none}
+.stop{position:relative}
+.stop::before{content:"";position:absolute;left:-36px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--pink-soft);transition:background .5s,border-color .5s}
+.stop.in::before{background:var(--pink);border-color:var(--pink)}
+.when{font:400 24px/1.2 "Young Serif",Georgia,serif;color:var(--pink);margin-bottom:18px}
+.gap{margin:0 0 34px;color:var(--soft);font-size:15px}
+.mem::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:26px;margin-left:-46px;background:var(--tape);transform:rotate(-3deg)}
+.mem h3{font:700 30px/1.1 Gaegu,cursive;margin:0 0 14px}
+.mem .body{display:none;margin-top:18px}
+.mem.open .body{display:block;animation:rise .5s ease}
+.mem p{margin:0 0 12px;color:var(--soft)}
+.mem img,.mem video{display:block;width:100%;max-height:72vh;object-fit:contain;margin-bottom:14px;background:var(--bg)}
+.mem audio{width:100%;margin-bottom:14px}
+.mem .mapbtn{margin-left:10px}
+.missing{font-size:14px;color:var(--pink)}
+.note{display:none;background:var(--note);padding:24px 22px;margin-top:26px;transform:rotate(1.4deg);font:700 29px/1.25 Gaegu,cursive;min-height:110px;box-shadow:5px 6px 0 var(--pink-soft)}
+.note.on{display:block}
+.letter{display:none;background:var(--paper);padding:30px 24px;margin-top:26px;transform:rotate(-.8deg);font:400 27px/1.45 Gaegu,cursive;white-space:pre-line;box-shadow:5px 6px 0 var(--pink-soft)}
+.letter.open{display:block;animation:rise .6s ease}
+.tabs{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}
+.map-wrap{box-shadow:5px 6px 0 var(--pink-soft);background:var(--paper)}
+#map{height:360px;width:100%;z-index:0}
+#map .leaflet-tile-pane{filter:sepia(.35) hue-rotate(305deg) saturate(1.35)}
+.pin{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:16px;line-height:1;background:var(--pink);color:var(--on-pink);border:3px solid var(--paper)}
+.pin.want{background:var(--paper);color:var(--pink);border:2px dashed var(--pink)}
+.leaflet-popup-content-wrapper{background:var(--paper);color:var(--ink);border-radius:2px;font:15px/1.45 Figtree,sans-serif}
+.leaflet-popup-tip{background:var(--paper)}
+.leaflet-popup-content{margin:12px 16px}
+.leaflet-popup-content strong{font:700 22px/1.1 Gaegu,cursive;display:block}
+.leaflet-popup-content small{color:var(--soft);display:block;margin-bottom:4px}
+.leaflet-container a.leaflet-popup-close-button{color:var(--soft)}
+.music{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1000;box-shadow:3px 3px 0 var(--pink-soft)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#answer{margin-top:18px;font:400 26px "Young Serif",Georgia,serif;color:var(--pink);min-height:36px}
+.heart{position:fixed;pointer-events:none;font-size:26px;animation:float 1.8s ease-out forwards;z-index:9}
+@keyframes float{to{transform:translateY(-220px) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.step{opacity:1;transform:none;transition:none}.stop::before{background:var(--pink);border-color:var(--pink)}.mem.open .body,.letter.open,.heart{animation:none}.heart{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1>Happy anniversary, <span id="her"></span></h1>
+    <p class="since" id="since"></p>
+    <p class="total" id="total"></p>
+  </section>
+
+  <h2>Our story</h2>
+  <p class="hint">Scroll down. Tap a card to open it.</p>
+  <div class="tl" id="tl"><div class="tl-fill" id="fill"></div></div>
+
+  <h2>Where we've been</h2>
+  <div class="tabs">
+    <button id="tabBeen" aria-pressed="true">Places we've been</button>
+    <button id="tabWant" class="alt" aria-pressed="false">Bucket list</button>
+  </div>
+  <div class="map-wrap"><div id="map" role="region" aria-label="Map of our places"></div></div>
+  <p class="hint" style="margin-top:14px">Tap a pin to see what happened there.</p>
+
+  <h2>Something extra</h2>
+  <div id="extras"></div>
+
+  <h2>Why I like you</h2>
+  <button id="reasonBtn">Tell me a reason</button>
+  <div class="note" id="reason" role="status"></div>
+
+  <h2>A letter</h2>
+  <button id="openLetter">Open it</button>
+  <div class="letter" id="letter"></div>
+
+  <h2>Last thing</h2>
+  <p class="hint">Want to do another year?</p>
+  <button id="yes">Yes</button>
+  <div id="answer" role="status"></div>
+</main>
+
+<audio id="bg" src="media/our-song.mp3" loop preload="none"></audio>
+<button class="music" id="music" aria-pressed="false">♪ Play our song</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<script>
+/* ===== EDIT THIS PART ===== */
+var HER = "Lyrish";
+var ME = "Tengku";
+var DATE = "2025-12-17T12:20:00"; // when you got together (YYYY-MM-DDTHH:MM:SS, 24-hour time)
+
+/* One file: type ("photo", "video" or "audio") and src (file in the media folder).
+   Dates are YYYY-MM-DD. Several files in one card: media:[{type:"photo",src:"media/a.jpg"},{type:"video",src:"media/b.mp4"}]
+   Leave them all out for a text-only card. File names must match exactly.
+   NEW: add lat and lng to a card (same numbers as its map pin) and it gets a "Show on map" button that jumps to that spot. */
+var TIMELINE = [
+  {date:"2025-11-01", title:"The day we met", button:"Open", type:"photo", src:"media/first-hello.jpg",
+   lat:3.1466, lng:101.7114,
+   text:"This is the day we met."},
+  {date:"2025-11-23", title:"Our first date", button:"Open",
+   media:[{type:"photo",src:"media/first-date.jpg"},{type:"video",src:"media/first-date.mp4"}],
+   lat:3.1579, lng:101.7123,
+   text:"Our first date. I'm glad we did this."},
+  {date:"2025-12-17", title:"We got together", button:"Open",
+   text:"This is where our counter starts."}
+];
+var EXTRAS = [
+  {title:"Listen to this", button:"Press play", type:"audio", src:"media/voice.m4a",
+   text:"Put your headphones on."},
+  {title:"A secret", button:"Reveal",
+   text:"I smile every time you text me."}
+];
+/* Pins for the map. Get lat/lng from Google Maps: right-click a spot and click the numbers at the top of the menu.
+   These are sample pins. Replace them with your real places. */
+var PLACES = {
+  been:[
+    {name:"Sample place 1", lat:3.1466, lng:101.7114, date:"1 November 2025", note:"Replace me with a real place."},
+    {name:"Sample place 2", lat:3.1579, lng:101.7123, date:"23 November 2025", note:"Tell me what happened here."}
+  ],
+  want:[
+    {name:"Sample bucket list place", lat:5.4141, lng:100.3288, note:"A place I want to take you."}
+  ]
+};
+var REASONS = ["You make me laugh.","You're nice to everyone.","You believe in me.","You're easy to be around.","You're cute when you're annoyed.","You listen when I talk.","You make boring days better.","You laugh at my bad jokes.","You're smart.","You're honest with me.","You make me want to be better.","I can be myself with you.","You're really sweet.","You're strong when it counts.","I love your smile.","You remember the little things.","You make me feel calm.","You care about people.","Your laugh is my favorite sound.","You make plans more fun.","You're patient with me.","You're good at cheering me up.","You make me feel safe.","You're my favorite person to text.","You're funny when you don't mean to be.","You're always yourself.","Everything is better with you.","You make waiting in line fun.","You make me feel like enough.","I'm lucky it's you."];
+var LETTER = "Hi {her},\n\nHappy anniversary. Thank you for being with me.\n\nI'm really glad I met you.\n\nLove,\n{me}";
+/* ===== END ===== */
+
+var $ = function(id){return document.getElementById(id)};
+function el(tag, cls, text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+
+function addMedia(body, m){
+  if(!m.type||!m.src) return;
+  var node;
+  if(m.type==="photo"){node=el("img");node.alt=m.alt||"";node.src=m.src}
+  else if(m.type==="video"){node=el("video");node.controls=true;node.playsInline=true;node.preload="metadata";node.src=m.src}
+  else {node=el("audio");node.controls=true;node.preload="metadata";node.src=m.src}
+  if(node.tagName!=="IMG")node.onplay=function(){bg.pause()};
+  node.onerror=function(){node.replaceWith(el("p","missing","This file didn't load: "+m.src+". Check that the name matches the uploaded file."))};
+  body.appendChild(node);
+}
+
+function makeCard(m,i){
+  var card=el("div","mem t"+(i%2+1)), btn=el("button",null,m.button||"Open"), body=el("div","body"), built=false;
+  card.appendChild(el("h3",null,m.title));
+  card.appendChild(btn);
+  if(m.lat!=null&&m.lng!=null){
+    var mapBtn=el("button","alt mapbtn","📍 Show on map");
+    mapBtn.onclick=function(){if(window.goMap)window.goMap(m.lat,m.lng)};
+    card.appendChild(mapBtn);
+  }
+  card.appendChild(body);
+  btn.setAttribute("aria-expanded","false");
+  btn.onclick=function(){
+    var open=card.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open);
+    if(open&&!built){built=true;(m.media||(m.type?[{type:m.type,src:m.src}]:[])).forEach(function(x){x.alt=m.title;addMedia(body,x)});if(m.text)body.appendChild(el("p",null,m.text))}
+    btn.textContent=open?"Close":(m.button||"Open");
+    btn.className=open?"alt":"";
+    if(!open)body.querySelectorAll("video,audio").forEach(function(v){v.pause()});
+    grow();
+  };
+  return card;
+}
+function dt(t){var p=t.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function fmt(t){return dt(t).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}
+
+TIMELINE.forEach(function(m,i){
+  if(i>0){
+    var n=Math.round((dt(m.date)-dt(TIMELINE[i-1].date))/864e5);
+    $("tl").appendChild(el("div","step gap",n+(n===1?" day":" days")+" later"));
+  }
+  var st=el("div","step stop");
+  st.appendChild(el("div","when",fmt(m.date)));
+  st.appendChild(makeCard(m,i));
+  $("tl").appendChild(st);
+});
+EXTRAS.forEach(function(m,i){$("extras").appendChild(makeCard(m,i))});
+
+var steps=document.querySelectorAll(".step");
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.25});
+  steps.forEach(function(x){io.observe(x)});
+}else steps.forEach(function(x){x.classList.add("in")});
+
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function grow(){
+  var r=$("tl").getBoundingClientRect();
+  $("fill").style.height=(reduce?r.height:Math.max(0,Math.min(r.height,innerHeight*0.6-r.top)))+"px";
+}
+addEventListener("scroll",grow,{passive:true});addEventListener("resize",grow);grow();
+
+var bag=[],lastReason="";
+function nextReason(){
+  if(!bag.length){
+    bag=REASONS.slice();
+    for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=bag[i];bag[i]=bag[j];bag[j]=t}
+    if(bag.length>1&&bag[bag.length-1]===lastReason){bag.unshift(bag.pop())}
+  }
+  lastReason=bag.pop();return lastReason;
+}
+$("reasonBtn").onclick=function(){
+  var n=$("reason");n.textContent=nextReason();n.classList.add("on");
+  this.textContent="Another one";
+};
+
+$("her").textContent=HER+".";
+$("letter").textContent=LETTER.replace("{her}",HER).replace("{me}",ME);
+$("openLetter").onclick=function(){$("letter").classList.add("open");this.style.display="none"};
+
+$("yes").onclick=function(){
+  $("answer").textContent="Happy anniversary, "+HER+". I love you.";
+  var r=this.getBoundingClientRect();
+  for(var i=0;i<8;i++){var h=el("span","heart","💗");
+    h.style.left=(r.left+r.width/2+(Math.random()*120-60))+"px";h.style.top=(r.top+Math.random()*20)+"px";
+    document.body.appendChild(h);setTimeout(function(x){x.remove()},1900,h)}
+};
+
+var bg=$("bg"),mb=$("music");
+function musicUI(){mb.textContent=bg.paused?"♪ Play our song":"❚❚ Pause song";mb.setAttribute("aria-pressed",!bg.paused)}
+mb.onclick=function(){if(bg.paused){var pr=bg.play();if(pr&&pr.catch)pr.catch(function(){mb.textContent="Song file missing"})}else bg.pause()};
+bg.onplay=musicUI;bg.onpause=musicUI;
+bg.onerror=function(){mb.textContent="Song file missing"};
+
+if(window.L){
+  var map=L.map("map",{scrollWheelZoom:false}).setView([3.15,101.7],11);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+  var groups={},points={};
+  ["been","want"].forEach(function(k){
+    var g=L.layerGroup();points[k]=[];
+    PLACES[k].forEach(function(p){
+      var mk=L.marker([p.lat,p.lng],{title:p.name,alt:p.name,icon:L.divIcon({className:"",html:'<span class="pin '+k+'">'+(k==="been"?"♥":"☆")+'</span>',iconSize:[32,32],iconAnchor:[16,16],popupAnchor:[0,-16]})});
+      var box=document.createElement("div");
+      box.appendChild(el("strong",null,p.name));
+      if(p.date)box.appendChild(el("small",null,p.date));
+      if(p.note)box.appendChild(el("span",null,p.note));
+      mk.bindPopup(box);g.addLayer(mk);points[k].push([p.lat,p.lng]);
+    });
+    groups[k]=g;
+  });
+  var shown="";
+  function showTab(k){
+    if(shown)map.removeLayer(groups[shown]);
+    shown=k;groups[k].addTo(map);
+    var pts=points[k];
+    if(pts.length>1)map.fitBounds(pts,{padding:[40,40]});else if(pts.length===1)map.setView(pts[0],13);
+    $("tabBeen").className=k==="been"?"":"alt";$("tabWant").className=k==="want"?"":"alt";
+    $("tabBeen").setAttribute("aria-pressed",k==="been");$("tabWant").setAttribute("aria-pressed",k==="want");
+  }
+  $("tabBeen").onclick=function(){showTab("been")};
+  $("tabWant").onclick=function(){showTab("want")};
+  showTab("been");
+
+  /* Timeline "Show on map": jump to the map, switch to "been", fly to the spot, open its popup */
+  window.goMap=function(lat,lng){
+    showTab("been");
+    $("map").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+    setTimeout(function(){
+      map.flyTo([lat,lng],15,{animate:!reduce,duration:1.5});
+      groups.been.eachLayer(function(mk){
+        var ll=mk.getLatLng();
+        if(Math.abs(ll.lat-lat)<1e-6&&Math.abs(ll.lng-lng)<1e-6)setTimeout(function(){mk.openPopup()},reduce?0:1600);
+      });
+    },reduce?0:500);
+  };
+}else{
+  $("map").appendChild(el("p","missing","The map couldn't load. Check your internet connection and refresh."));
+}
+
+function tick(){
+  var st=new Date(DATE),n=new Date();
+  if(isNaN(st)||st>n){$("since").textContent="";$("total").textContent="";return}
+  var y=n.getFullYear()-st.getFullYear(),m=n.getMonth()-st.getMonth(),d=n.getDate()-st.getDate(),
+      h=n.getHours()-st.getHours(),mi=n.getMinutes()-st.getMinutes(),s=n.getSeconds()-st.getSeconds();
+  if(s<0){s+=60;mi--}
+  if(mi<0){mi+=60;h--}
+  if(h<0){h+=24;d--}
+  if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  var v=[[y,"year"],[m,"month"],[d,"day"],[h,"hour"],[mi,"minute"],[s,"second"]];
+  while(v.length>1&&v[0][0]===0)v.shift();
+  var parts=v.map(function(x){return "<b>"+x[0]+"</b> "+x[1]+(x[0]===1?"":"s")});
+  var last=parts.pop();
+  $("since").innerHTML="We've been together for "+(parts.length?parts.join(", ")+" and ":"")+last+".";
+  $("total").textContent=Math.floor((n-st)/864e5).toLocaleString()+" days so far.";
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

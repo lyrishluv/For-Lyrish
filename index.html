@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1ebf8;--card:#fff;--ink:#27244f;--soft:#6a6590;--rose:#d94f77;--peach:#ffd9c7;--line:#d9d0ea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1a3d;--card:#2a2756;--ink:#f3eefc;--soft:#b3acd6;--rose:#ff7a9f;--line:#443f7a;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:0 20px 80px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+.hero{text-align:center;padding:72px 0 40px}
+.hero p{margin:0 0 12px;color:var(--soft)}
+.hero h1{font-size:clamp(34px,8vw,52px);font-style:italic}
+.count{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:32px 0 12px}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 6px}
+.count b{display:block;font:600 clamp(28px,8vw,42px)/1 Fraunces,Georgia,serif;color:var(--rose);font-variant-numeric:tabular-nums}
+.count span{font-size:14px;color:var(--soft)}
+.total{color:var(--soft);font-size:15px}
+h2{font-size:28px;margin:56px 0 8px}
+.sub{margin:0 0 20px;color:var(--soft)}
+button{font:600 17px "Nunito Sans",sans-serif;cursor:pointer;border:0;border-radius:999px;padding:13px 26px;background:var(--rose);color:#fff}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.mem{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+.mem h3{font-size:22px;margin-bottom:12px}
+.mem .body{display:none;margin-top:18px}
+.mem.open .body{display:block;animation:rise .6s ease}
+.mem p{margin:0 0 12px;color:var(--soft)}
+.mem img,.mem video{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:14px;margin-bottom:14px;background:#0002}
+.mem audio{width:100%;margin-bottom:14px}
+.missing{font-size:14px;color:var(--rose)}
+.reason{min-height:80px;margin:18px 0 0;font:italic 24px/1.35 Fraunces,Georgia,serif;color:var(--rose)}
+.center{text-align:center}
+.letter{display:none;background:var(--peach);color:#3a2a3f;border-radius:20px;padding:30px 26px;margin-top:22px;font:500 25px/1.5 Caveat,cursive;text-align:left;white-space:pre-line}
+.letter.open{display:block;animation:rise .7s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#answer{margin-top:18px;font:italic 24px Fraunces,Georgia,serif;color:var(--rose);min-height:36px}
+.heart{position:fixed;pointer-events:none;font-size:26px;animation:float 1.8s ease-out forwards;z-index:9}
+@keyframes float{to{transform:translateY(-220px) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mem.open .body,.letter.open,.heart{animation:none}.heart{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <p>Happy anniversary, <span id="her"></span></p>
+    <h1>We’ve been together for</h1>
+    <div class="count" id="count"></div>
+    <div class="total" id="total"></div>
+  </section>
+
+  <h2>Our memories</h2>
+  <p class="sub">Tap each one to open it.</p>
+  <div id="mems"></div>
+
+  <h2>Why I love you</h2>
+  <div class="center">
+    <button id="reasonBtn">Tell me a reason</button>
+    <p class="reason" id="reason" role="status"></p>
+  </div>
+
+  <h2>A letter for you</h2>
+  <div class="center"><button id="openLetter">Open your letter</button></div>
+  <div class="letter" id="letter"></div>
+
+  <div class="center" style="margin-top:56px">
+    <h2 style="margin-top:0">One more thing</h2>
+    <p style="margin:12px 0 22px;color:var(--soft)">Will you keep choosing me, year after year?</p>
+    <button id="yes">Yes, always</button>
+    <div id="answer" role="status"></div>
+  </div>
+</main>
+
+<script>
+/* ===== EDIT THIS PART ===== */
+var HER = "Lyrish";           // her name
+var ME = "Tengku";            // your name
+var DATE = "2025-12-17T12:20:00"; // when you got together (YYYY-MM-DDTHH:MM:SS, 24-hour time)
+
+/* One file: type ("photo", "video" or "audio") and src (file in the media folder).
+   Several files in one card: media:[{type:"photo",src:"media/a.jpg"},{type:"video",src:"media/b.mp4"}]
+   Leave them all out for a text-only card. File names must match exactly. */
+var MEMORIES = [
+  {title:"The day we met", button:"Open", type:"photo", src:"media/first-hello.jpg",
+   text:"I didn’t know it yet, but everything was about to change."},
+  {title:"Our first date", button:"Open",
+   media:[{type:"photo",src:"media/first-date.jpg"},{type:"video",src:"media/first-date.mp4"}],
+   text:"I remember how easy it felt to talk to you."},
+  {title:"Something I want you to hear", button:"Press play", type:"audio", src:"media/voice.m4a",
+   text:"Put your headphones on for this one."},
+  {title:"A little secret", button:"Reveal",
+   text:"Every day with you is my favorite one."}
+];
+var REASONS = ["You make ordinary days feel special.","Your smile fixes my worst moods.","You believe in me, even when I don’t.","You’re kind to everyone around you.","With you, I can just be myself."];
+var LETTER = "Dear {her},\n\nThank you for every laugh, every hug, and every quiet moment. You make my life brighter than I knew it could be.\n\nI can’t wait for everything still ahead of us.\n\nForever yours,\n{me}";
+/* ===== END ===== */
+
+var $ = function(id){return document.getElementById(id)};
+
+function el(tag, cls, text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+
+function addMedia(body, m){
+  if(!m.type||!m.src) return;
+  var node;
+  if(m.type==="photo"){node=el("img");node.alt=m.alt||"";node.src=m.src}
+  else if(m.type==="video"){node=el("video");node.controls=true;node.playsInline=true;node.preload="metadata";node.src=m.src}
+  else {node=el("audio");node.controls=true;node.preload="metadata";node.src=m.src}
+  node.onerror=function(){node.replaceWith(el("p","missing","This file didn’t load: "+m.src+". Check that the name matches the uploaded file."))};
+  body.appendChild(node);
+}
+
+MEMORIES.forEach(function(m){
+  var card=el("div","mem"), btn=el("button",null,m.button||"Open"), body=el("div","body"), built=false;
+  card.appendChild(el("h3",null,m.title));
+  card.appendChild(btn);
+  card.appendChild(body);
+  btn.setAttribute("aria-expanded","false");
+  btn.onclick=function(){
+    var open=card.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open);
+    if(open&&!built){built=true;(m.media||(m.type?[{type:m.type,src:m.src}]:[])).forEach(function(x){x.alt=m.title;addMedia(body,x)});if(m.text)body.appendChild(el("p",null,m.text))}
+    btn.textContent=open?"Close":(m.button||"Open");
+    btn.className=open?"alt":"";
+    if(!open)body.querySelectorAll("video,audio").forEach(function(v){v.pause()});
+  };
+  $("mems").appendChild(card);
+});
+
+var ri=0;
+$("reasonBtn").onclick=function(){
+  $("reason").textContent=REASONS[ri%REASONS.length];ri++;
+  this.textContent="Another one";
+};
+
+$("her").textContent=HER;
+$("letter").textContent=LETTER.replace("{her}",HER).replace("{me}",ME);
+$("openLetter").onclick=function(){$("letter").classList.add("open");this.style.display="none"};
+
+$("yes").onclick=function(){
+  $("answer").textContent="I love you. Happy anniversary!";
+  var r=this.getBoundingClientRect();
+  for(var i=0;i<8;i++){var h=el("span","heart","💗");
+    h.style.left=(r.left+r.width/2+(Math.random()*120-60))+"px";h.style.top=(r.top+Math.random()*20)+"px";
+    document.body.appendChild(h);setTimeout(function(x){x.remove()},1900,h)}
+};
+
+function tick(){
+  var st=new Date(DATE),n=new Date();
+  if(isNaN(st)||st>n){$("count").innerHTML="";$("total").textContent="";return}
+  var y=n.getFullYear()-st.getFullYear(),m=n.getMonth()-st.getMonth(),d=n.getDate()-st.getDate(),
+      h=n.getHours()-st.getHours(),mi=n.getMinutes()-st.getMinutes(),s=n.getSeconds()-st.getSeconds();
+  if(s<0){s+=60;mi--}
+  if(mi<0){mi+=60;h--}
+  if(h<0){h+=24;d--}
+  if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  var v=[[y,"years"],[m,"months"],[d,"days"],[h,"hours"],[mi,"minutes"],[s,"seconds"]];
+  $("count").innerHTML=v.map(function(x){return "<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("");
+  $("total").textContent=Math.floor((n-st)/864e5).toLocaleString()+" days of loving you";
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

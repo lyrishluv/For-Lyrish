@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Lyrish</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Mali:wght@400;500;600&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe4ec;--paper:#fffafc;--ink:#4a1d31;--soft:#8d4d66;--pink:#d62f66;--on-pink:#fff;--pink-soft:#ff9bb9;--note:#ffc2d4;--tape:rgba(255,120,160,.45);--purple:#8a3fc7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#2b1020;--paper:#3d1a2e;--ink:#ffe9f0;--soft:#e3a9bf;--pink:#ff7aa5;--on-pink:#2b1020;--pink-soft:#8a3a5a;--note:#7a2e4d;--tape:rgba(255,122,165,.4);--purple:#c9a0ff;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Quicksand,system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:0 22px 90px}
+h1,h2{font-family:Gaegu,cursive;font-weight:700;margin:0}
+.hero{padding:64px 0 24px}
+.hero h1{font-size:clamp(42px,12vw,62px);line-height:1.05}
+.since{font:700 clamp(28px,8vw,38px)/1.3 Gaegu,cursive;margin:26px 0 8px}
+.since b{color:var(--pink);font-weight:400;font-variant-numeric:tabular-nums}
+.total{color:var(--soft);margin:0}
+h2{font-size:42px;margin:68px 0 6px}
+.hint{margin:0 0 30px;color:var(--soft)}
+button{font:700 16px Quicksand,sans-serif;cursor:pointer;border:0;border-radius:999px;padding:11px 24px;background:var(--pink);color:var(--on-pink)}
+button.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--pink-soft)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.mem{position:relative;background:var(--paper);padding:26px 18px 20px;margin:0 0 40px;box-shadow:5px 6px 0 var(--pink-soft)}
+.mem.t1{transform:rotate(-1.3deg)}
+.mem.t2{transform:rotate(1.1deg)}
+.mem.open{transform:none}
+.tl{position:relative;padding-left:36px}
+.tl::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:3px;background:var(--pink-soft);opacity:.55}
+.tl-fill{position:absolute;left:7px;top:0;width:3px;height:0;background:var(--pink)}
+.step{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.step.in{opacity:1;transform:none}
+.stop{position:relative}
+.stop::before{content:"";position:absolute;left:-36px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--pink-soft);transition:background .5s,border-color .5s}
+.stop.in::before{background:var(--pink);border-color:var(--pink)}
+.when{font:700 32px/1.2 Gaegu,cursive;color:var(--pink);margin-bottom:18px}
+.end{padding-bottom:6px}
+.end .when{margin:0}
+.gap{margin:0 0 34px;color:var(--soft);font-size:15px}
+.mem::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:26px;margin-left:-46px;background:var(--tape);transform:rotate(-3deg)}
+.mem h3{font:700 30px/1.1 Gaegu,cursive;margin:0 0 14px}
+.mem .body{display:none;margin-top:18px}
+.mem.open .body{display:block;animation:rise .5s ease}
+.mem p{margin:0 0 12px;color:var(--soft)}
+.mem img,.mem video{display:block;width:100%;max-height:72vh;object-fit:contain;margin-bottom:14px;background:var(--bg)}
+.mem audio{width:100%;margin-bottom:14px}
+.missing{font-size:14px;color:var(--pink)}
+.player{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100vw - 28px)}
+.prow{display:flex;gap:8px}
+.player button{box-shadow:3px 3px 0 var(--pink-soft)}
+.songtitle{display:none;background:var(--paper);color:var(--soft);font:500 14px Mali,cursive;padding:4px 14px;border-radius:999px;max-width:72vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:3px 3px 0 var(--pink-soft)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.reasons{position:relative;background:var(--note);margin:72px -10px 0;padding:38px 20px 34px;transform:rotate(-.8deg);box-shadow:6px 7px 0 var(--pink-soft);text-align:center}
+.reasons::before{content:"";position:absolute;top:-13px;left:50%;width:100px;height:28px;margin-left:-50px;background:var(--tape);transform:rotate(2deg)}
+.reasons h2{display:inline-block;margin:0 0 14px;padding:0 20px 4px;font-size:48px;color:var(--ink);background:var(--paper);border-radius:14px;transform:rotate(-1.5deg);box-shadow:4px 5px 0 var(--pink)}
+.reasons .hint{margin-bottom:26px;color:var(--ink);font-weight:700}
+.rcard{position:relative;background:var(--paper);border:3px dashed var(--pink);padding:40px 20px 28px;min-height:180px;display:flex;align-items:center;justify-content:center;font:700 34px/1.2 Gaegu,cursive;color:var(--ink);transform:rotate(1.2deg);margin-bottom:30px}
+.rnum{position:absolute;top:-17px;left:14px;background:var(--pink);color:var(--on-pink);font:700 21px/1.3 Gaegu,cursive;padding:1px 15px;border-radius:999px;transform:rotate(-4deg)}
+.rcard.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:rotate(1.2deg) scale(.85);opacity:.3}100%{transform:rotate(1.2deg) scale(1);opacity:1}}
+.sticker{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;font:700 30px/1.1 Gaegu,cursive;letter-spacing:.02em;background:var(--pink);color:var(--on-pink);border:3px solid var(--ink);border-radius:16px 22px 14px 24px;padding:8px 30px 10px;box-shadow:5px 6px 0 var(--ink);transform:rotate(-2deg);transition:transform .12s,box-shadow .12s}
+.sticker:hover{transform:rotate(1deg) scale(1.04)}
+.sticker:active{transform:translate(4px,5px) rotate(-2deg);box-shadow:1px 1px 0 var(--ink)}
+#answer{margin-top:22px;font:700 36px/1.2 Gaegu,cursive;color:var(--purple);min-height:40px}
+.ann{display:none;margin:22px 0 4px;background:var(--pink);color:var(--on-pink);padding:14px 20px;transform:rotate(-1.2deg);font:700 30px/1.2 Gaegu,cursive;box-shadow:5px 6px 0 var(--pink-soft)}
+body.today .ann{display:block}
+body.today{background:linear-gradient(180deg,var(--bg) 0%,var(--note) 100%) fixed}
+body.today .hero h1{color:var(--pink);animation:beat 2.2s ease-in-out infinite;transform-origin:left center}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.fall{position:fixed;top:-40px;pointer-events:none;z-index:8;animation:drop linear forwards}
+@keyframes drop{to{transform:translateY(112vh) rotate(40deg)}}
+.next{color:var(--soft);margin:6px 0 0}
+.hint,.total,.next,.gap{font-family:Mali,cursive;font-weight:500}
+.name{display:block;width:fit-content;margin-top:10px;padding:0 .3em .05em;background:var(--pink);color:var(--on-pink);font-size:1.35em;line-height:1.15;transform:rotate(-2deg);box-shadow:5px 6px 0 var(--pink-soft)}
+.heart{position:fixed;pointer-events:none;will-change:transform,opacity;font-size:26px;animation:float 1.8s ease-out forwards;z-index:9}
+@keyframes float{to{transform:translate(var(--dx,0px),-260px) scale(1.4) rotate(15deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.step{opacity:1;transform:none;transition:none}.stop::before{background:var(--pink);border-color:var(--pink)}.mem.open .body,.rcard.pop,.heart,body.today .hero h1{animation:none}.heart,.fall{display:none}}
+
+
+dialog.quiz{border:3px solid var(--ink);border-radius:20px 26px 18px 28px;background:var(--paper);color:var(--ink);padding:24px 20px 22px;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;box-shadow:6px 7px 0 var(--pink-soft)}
+dialog.quiz::backdrop{background:rgba(40,12,26,.6)}
+.qx{position:absolute;top:10px;right:12px;padding:4px 12px}
+.qprog{font:500 15px Mali,cursive;color:var(--soft);margin:0 0 6px}
+.qq{font:700 30px/1.15 Gaegu,cursive;margin:0 0 16px;padding-right:44px}
+.qopts{display:grid;gap:10px}
+.qopt{text-align:left;background:var(--bg);color:var(--ink);border-radius:14px;box-shadow:inset 0 0 0 2px var(--pink-soft);padding:11px 16px;font:600 16px Quicksand,sans-serif}
+.qopt:disabled{cursor:default}
+.qopt.ok{background:#2f9e63;color:#fff;box-shadow:none}
+.qopt.no{background:#c8424f;color:#fff;box-shadow:none}
+.qnote{min-height:26px;margin:14px 0 6px;font:500 15px Mali,cursive;color:var(--soft)}
+.qscore{font:700 64px/1 Gaegu,cursive;color:var(--pink);margin:6px 0}
+.qtext{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--pink-soft);background:var(--bg);color:var(--ink);font:600 16px Quicksand,sans-serif}
+.qtext:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+.bl{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+.bh{font:700 30px/1.1 Gaegu,cursive;margin:18px 0 8px}
+.bd{position:relative;background:var(--paper);margin:0 0 38px;padding:24px 16px 16px;box-shadow:5px 6px 0 var(--pink-soft);transform:rotate(-1deg)}
+.bd+.bd{transform:rotate(1deg)}
+.bd[open]{transform:none}
+.bd::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:26px;margin-left:-46px;background:var(--tape);transform:rotate(-3deg)}
+.bd summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:48px}
+.bd summary::-webkit-details-marker{display:none}
+.bd summary b{font:700 36px/1.1 Gaegu,cursive}
+.bd summary small{font:500 14px Mali,cursive;color:var(--soft);background:var(--bg);border-radius:999px;padding:2px 12px}
+.bd summary::after{content:"tap to open \25BE";font:500 14px Mali,cursive;color:var(--pink);margin-left:auto}
+.bd[open] summary::after{content:"close \25B4"}
+.pb{flex:1 0 100%;height:12px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--pink-soft);overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:var(--pink);border-radius:999px;transition:width .45s ease}
+.bd summary:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+.bd .bl{margin:14px 0 0;gap:0;max-height:56vh;overflow-y:auto}
+.bl label{display:flex;gap:14px;align-items:center;padding:9px 4px;border-bottom:2px dashed var(--pink-soft);cursor:pointer;min-height:48px;font-size:17px;line-height:1.3}
+.bl li:last-child label{border-bottom:0}
+.bl input{-webkit-appearance:none;appearance:none;width:28px;height:28px;flex:none;margin:0;border-radius:50%;border:3px solid var(--pink-soft);background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.bl input::after{content:"\2665";font-size:16px;line-height:1;color:var(--on-pink);transform:scale(0);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.bl input:checked{background:var(--pink);border-color:var(--pink)}
+.bl input:checked::after{transform:scale(1)}
+.bl input:checked+span{text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:2px;color:var(--soft);opacity:.75}
+.bl input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1 id="title"></h1>
+    <div class="ann" id="ann"></div>
+    <p class="since" id="since"></p>
+    <p class="total" id="total"></p>
+    <p class="next" id="next"></p>
+  </section>
+
+  <h2>Our story</h2>
+  <p class="hint">Scroll down. Tap a card to open it.</p>
+  <div class="tl" id="tl"><div class="tl-fill" id="fill"></div></div>
+
+  <h2>Something extra</h2>
+  <div id="extras"></div>
+
+  <section class="reasons">
+    <h2>Why I love you</h2>
+    <p class="hint">Press the button, there are LOTS!</p>
+    <div class="rcard" id="rcard" role="status"><span class="rnum" id="rnum">♡</span><span id="reason">Tap the button 👇</span></div>
+    <button class="sticker" id="reasonBtn">Tell me a reason 💌</button>
+  </section>
+
+  <h2>Our bucket list</h2>
+  <p class="hint">Things we'll do together. Tap to tick them off!</p>
+  <details class="bd"><summary><b>My list</b><small id="cMine"></small><span class="pb"><i id="pMine"></i></span></summary><ul class="bl" id="blMine"></ul></details>
+  <details class="bd"><summary><b>Your list</b><small id="cHers"></small><span class="pb"><i id="pHers"></i></span></summary><ul class="bl" id="blHers"></ul></details>
+
+  <h2>Quiz time</h2>
+  <p class="hint">10 questions and a bonus. How well do you know our relationship?</p>
+  <button class="sticker" id="quizBtn">Start the quiz</button>
+
+  <h2>Last thing,</h2>
+  <p class="hint">Want to do another year?</p>
+  <button class="sticker" id="yes">YES!!!</button>
+  <div id="answer" role="status"></div>
+</main>
+
+<dialog class="quiz" id="quiz" aria-labelledby="qq">
+  <button class="alt qx" id="qx" aria-label="Close quiz">✕</button>
+  <p class="qprog" id="qprog"></p>
+  <h3 class="qq" id="qq"></h3>
+  <div class="qopts" id="qopts"></div>
+  <p class="qnote" id="qnote" role="status"></p>
+  <button id="qnext" style="display:none">Next</button>
+</dialog>
+<audio id="bg" preload="none"></audio>
+<div class="player" id="player">
+  <div class="songtitle" id="songTitle" role="status"></div>
+  <div class="prow">
+    <button id="music" aria-pressed="false">♪ Play our songs</button>
+    <button id="nextBtn" title="Next song" aria-label="Next song">⏭</button>
+  </div>
+</div>
+
+<script>
+/* ===== EDIT THIS PART ===== */
+var HER = "Lyrish";
+var DATE = "2025-12-17T12:20:00"; // when you got together (YYYY-MM-DDTHH:MM:SS, 24-hour time)
+
+/* One file: type ("photo", "video" or "audio") and src (file in the media folder).
+   Dates are YYYY-MM-DD. Several files in one card: media:[{type:"photo",src:"media/a.jpg"},{type:"video",src:"media/b.mp4"}]
+   Leave them all out for a text-only card. File names must match exactly.
+   */
+var TIMELINE = [
+  {date:"2025-11-01", title:"The day we met 🗒️", button:"Open", type:"photo", src:"media/first-hello.jpg",
+   text:"WHERE WE FIRST REAL MEETING :D ❤︎❤︎❤︎❤︎"},
+  {date:"2025-11-23", title:"Our first date 🌹", button:"Open",
+   media:[{type:"photo",src:"media/first-date.jpg"},{type:"video",src:"media/first-date.mp4"}],
+   text:"First kiss ayooo (,,>﹏<,,) and felt like a date („𖦹﹏𖦹„)"},
+  {date:"2025-12-17", title:"We got together 😘", button:"Open",
+   media:[{type:"photo",src:"media/together.jpg"},{type:"video",src:"media/together.mp4"}],
+   text:"SO EMBARRASSING THE WAY I CONFESSED AAA, but it got us together HEHE <333!!"},
+  {date:"2026-01-24", title:"Our first movie date together 🍿", button:"Open",
+   media:[{type:"photo",src:"media/first-movie.jpg"},{type:"photo",src:"media/pizza-hut.jpg"}],
+   text:"We watched our first movie together! c: ALSO PIZZA HUT!!"},
+  {date:"2026-02-14", title:"VALENTINE’S! 💘", button:"Open",
+   media:[{type:"photo",src:"media/valentines-1.jpg"},{type:"photo",src:"media/valentines-2.jpg"},{type:"photo",src:"media/valentines-3.jpg"},{type:"photo",src:"media/valentines-4.jpg"}],
+   text:"First Valentine’s Day ever! 😱🥹💜 ICE SKATING TOO HEHE YIPPIE FUNSIESSS ⛸️💜"},
+  {date:"2026-04-12", title:"Zoo date! 🐼", button:"Open",
+   media:[{type:"photo",src:"media/zoo-1.jpg"},{type:"photo",src:"media/zoo-2.jpg"},{type:"photo",src:"media/zoo-3.jpg"},{type:"photo",src:"media/zoo-4.jpg"},{type:"photo",src:"media/zoo-5.jpg"},{type:"video",src:"media/zoo.mp4"}],
+   text:"It’s zooing time bebe. We saw so many cute litols animals hehe and even went to KLCC 😱😍💜"},
+  {date:"2026-04-18", title:"Anime-Con 🥳", button:"Open",
+   media:[{type:"photo",src:"media/anime-1.jpg"},{type:"photo",src:"media/anime-2.jpg"},{type:"photo",src:"media/anime-3.jpg"}],
+   text:"I had such a gud time together with you during this HEHE seeing ppl cosplays 😚💜 also eating more pizza HEHE"},
+  {date:"2026-09-05", title:"Hangout 😍", button:"Open",
+   media:[{type:"photo",src:"media/hangout-1.jpg"},{type:"photo",src:"media/hangout-2.jpg"},{type:"photo",src:"media/hangout-3.jpg"},{type:"photo",src:"media/hangout-4.jpg"},{type:"photo",src:"media/hangout-5.jpg"},{type:"photo",src:"media/hangout-6.jpg"},{type:"photo",src:"media/hangout-7.jpg"},{type:"photo",src:"media/hangout-8.jpg"}],
+   text:"Our nice outing day chilling together, eating and playing 🥹🥹, Also first time we go bowling 🥰🥰💜"}
+];
+var EXTRAS = [
+  {title:"Joke 💖", desc:"Why did the chicken cross the rooadddd?", button:"Reveal 💗",
+   text:"To get to the Chicken Fried!"},
+  {title:"A secret ❤️", button:"Reveal 💖",
+   text:"I secretly have a big fat crush on you. 💕"}
+];
+/* Your songs. Put the files in the media folder. Add as many as you like (copy a line, change title and src).
+   Use .mp3 files. The title shows above the player while it plays. */
+var SONGS = [
+  {title:"The Lazy Song - Bruno Mars", src:"media/lazy-song.mp3"},
+  {title:"When I Was Your Man - Bruno Mars", src:"media/when-i-was-your-man.mp3"},
+  {title:"Falling Behind - Laufey", src:"media/falling-behind.mp3"},
+  {title:"Let You Break My Heart Again - Laufey", src:"media/let-you-break-my-heart-again.mp3"},
+  {title:"Lover Girl - Laufey", src:"media/lover-girl.mp3"},
+  {title:"Love Like You - Rebecca Sugar", src:"media/love-like-you.mp3"},
+  {title:"Falling for You - peachy! ft. mxmtoon", src:"media/falling-for-you.mp3"},
+  {title:"Reflections - The Neighbourhood", src:"media/reflections.mp3"},
+  {title:"Ado", src:"media/ado.mp3"},
+  {title:"Billionaire - Travie McCoy ft. Bruno Mars", src:"media/billionaire.mp3"},
+  {title:"Talking to the Moon - Bruno Mars", src:"media/talking-to-the-moon.mp3"},
+  {title:"Valentine - Laufey", src:"media/valentine.mp3"},
+  {title:"From the Start - Laufey", src:"media/from-the-start.mp3"},
+  {title:"Pasilyo - SunKissed Lola", src:"media/pasilyo.mp3"},
+  {title:"Dancing in My Room - 347aidan", src:"media/dancing-in-my-room.mp3"}
+];
+var REASONS = ["You make me laugh lots", "You're SUPER kind", "You believe in me", "You're very supportive", "You're cute and I wanna pinch your cheeks", "You listen when I talk", "You make my boring days better", "You laugh like a happi kitten", "YOU'RE SMART!!", "You're honest with meee", "You make me wanna be better", "I can be myself with you", "YOU SO SWEETSSS", "You stronk bebe", "I love your precious joyous smile", "You keep on trying", "You make me feel calm", "You're a caring person", "Your duckling steps", "Your contagious positive energy HEHE", "You're patient with me", "You're good at cheering me up and brighten me", "You're my safe space", "You're my favorite person to talk to", "You're funni when you don't mean to be", "You're always yourself", "EVERYTHING is better with you", "Your cute sounds that you make", "Your soothing voice", "You're willing to communicate with me", "You're forgiving", "You're talented", "YOU'RE LIKE A SUPERMODEL WITH THAT BEAUTYY", "You're the most sexiest woman ever", "You smell guds", "Your hair smells YUMMY", "Your hand is nice to hold", "The way your nose looks", "Your cute little mouth", "Your dreamy eyes", "You're independent", "Your capability", "Your yapping", "You my jollibaby", "MY SWEET POOKIE BEAR"];
+/* ===== END ===== */
+
+var $ = function(id){return document.getElementById(id)};
+function el(tag, cls, text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+
+function addMedia(body, m){
+  if(!m.type||!m.src) return;
+  var node;
+  if(m.type==="photo"){node=el("img");node.alt=m.alt||"";node.src=m.src}
+  else if(m.type==="video"){node=el("video");node.controls=true;node.playsInline=true;node.preload="metadata";node.src=m.src}
+  else {node=el("audio");node.controls=true;node.preload="metadata";node.src=m.src}
+  if(node.tagName!=="IMG")node.onplay=function(){bg.pause()};
+  node.onerror=function(){node.replaceWith(el("p","missing","This file didn't load: "+m.src+". Check that the name matches the uploaded file."))};
+  body.appendChild(node);
+}
+
+function makeCard(m,i){
+  var card=el("div","mem t"+(i%2+1)), btn=el("button",null,m.button||"Open"), body=el("div","body"), built=false;
+  card.appendChild(el("h3",null,m.title));
+  if(m.desc)card.appendChild(el("p",null,m.desc));
+  card.appendChild(btn);
+  card.appendChild(body);
+  btn.setAttribute("aria-expanded","false");
+  btn.onclick=function(){
+    var open=card.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open);
+    if(open&&!built){built=true;(m.media||(m.type?[{type:m.type,src:m.src}]:[])).forEach(function(x){x.alt=m.title;addMedia(body,x)});if(m.text)body.appendChild(el("p",null,m.text))}
+    btn.textContent=open?"Close":(m.button||"Open");
+    btn.className=open?"alt":"";
+    if(!open)body.querySelectorAll("video,audio").forEach(function(v){v.pause()});
+    grow();
+  };
+  return card;
+}
+function dt(t){var p=t.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function fmt(t){return dt(t).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}
+
+TIMELINE.forEach(function(m,i){
+  if(i>0){
+    var n=Math.round((dt(m.date)-dt(TIMELINE[i-1].date))/864e5);
+    $("tl").appendChild(el("div","step gap",n+(n===1?" day":" days")+" later"));
+  }
+  var st=el("div","step stop");
+  st.appendChild(el("div","when",fmt(m.date)));
+  st.appendChild(makeCard(m,i));
+  $("tl").appendChild(st);
+});
+var endEl=el("div","step stop end");
+endEl.appendChild(el("div","when","To be continued... 💜"));
+$("tl").appendChild(endEl);
+EXTRAS.forEach(function(m,i){$("extras").appendChild(makeCard(m,i))});
+
+var steps=document.querySelectorAll(".step");
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.25});
+  steps.forEach(function(x){io.observe(x)});
+}else steps.forEach(function(x){x.classList.add("in")});
+
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function grow(){
+  var r=$("tl").getBoundingClientRect();
+  $("fill").style.height=(reduce?r.height:Math.max(0,Math.min(r.height,innerHeight*0.6-r.top)))+"px";
+}
+addEventListener("scroll",grow,{passive:true});addEventListener("resize",grow);grow();
+
+var bag=[],lastReason="";
+function nextReason(){
+  if(!bag.length){
+    bag=REASONS.slice();
+    for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=bag[i];bag[i]=bag[j];bag[j]=t}
+    if(bag.length>1&&bag[bag.length-1]===lastReason){bag.unshift(bag.pop())}
+  }
+  lastReason=bag.pop();return lastReason;
+}
+function burst(btn,emojis,n){
+  var r=btn.getBoundingClientRect();
+  for(var i=0;i<n;i++){
+    var h=el("span","heart",emojis[Math.floor(Math.random()*emojis.length)]);
+    h.style.left=(r.left+r.width/2+(Math.random()*r.width*0.8-r.width*0.4))+"px";
+    h.style.top=(r.top+Math.random()*r.height*0.5)+"px";
+    h.style.fontSize=(20+Math.random()*26)+"px";
+    h.style.setProperty("--dx",(Math.random()*160-80)+"px");
+    h.style.animationDuration=(0.9+Math.random()*0.5)+"s";
+    document.body.appendChild(h);setTimeout(function(x){x.remove()},1500,h);
+  }
+}
+
+var rcount=0;
+$("reasonBtn").onclick=function(){
+  $("reason").textContent=nextReason();
+  rcount++;$("rnum").textContent="reason #"+rcount;
+  var c=$("rcard");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
+  this.textContent="Another one 💌";
+  burst(this,["💜","💖","✨"],2);
+};
+
+$("yes").onclick=function(){
+  $("answer").textContent="YEYYY YIPPIE HAPPI ANNIVERSARY MY SWEET LYSH!! I love you mahal ko 🥹💜";
+  burst(this,["💜"],10);
+};
+
+var bg=$("bg"),mb=$("music"),nextB=$("nextBtn"),stEl=$("songTitle");
+var cur=-1,queue=[],bad={};
+if(SONGS.length<2){nextB.style.display="none";mb.textContent="♪ Play our song"}
+bg.loop=SONGS.length===1;
+function musicUI(){
+  var label=SONGS.length<2?"our song":"our songs";
+  mb.textContent=bg.paused?"♪ Play "+label:"❚❚ Pause";
+  mb.setAttribute("aria-pressed",!bg.paused);
+}
+function showTitle(i){stEl.textContent="♪ "+SONGS[i].title;stEl.style.display="block"}
+function showMissing(){stEl.textContent="Song file missing";stEl.style.display="block"}
+function tryPlay(){var pr=bg.play();if(pr&&pr.catch)pr.catch(function(){})}
+function loadSong(i,play){
+  cur=i;bg.src=SONGS[i].src;showTitle(i);
+  if(play)tryPlay();
+}
+/* Random song that is not the current one and not one that failed to load. Goes through every song before repeating. Returns -1 if none left. */
+function pickRandomExcept(n){
+  for(var round=0;round<2;round++){
+    while(queue.length){var c=queue.pop();if(!bad[c]&&c!==n)return c}
+    queue=SONGS.map(function(_,i){return i}).filter(function(i){return i!==n&&!bad[i]});
+    for(var i=queue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=queue[i];queue[i]=queue[j];queue[j]=t}
+  }
+  return -1;
+}
+function nextSong(play){
+  if(SONGS.length<2){loadSong(0,play);return}
+  var i=pickRandomExcept(cur);
+  if(i<0){
+    if(cur>=0&&!bad[cur]){if(play){bg.currentTime=0;tryPlay()}return}
+    showMissing();return;
+  }
+  loadSong(i,play);
+}
+mb.onclick=function(){
+  if(cur<0){loadSong(0,true)}
+  else if(bg.paused)tryPlay();
+  else bg.pause();
+};
+nextB.onclick=function(){nextSong(true)};
+bg.onplay=musicUI;bg.onpause=musicUI;
+bg.onended=function(){nextSong(true)};
+bg.onerror=function(){
+  if(cur>=0)bad[cur]=true;
+  if(SONGS.length<2){showMissing();return}
+  nextSong(true);
+};
+
+/* Testing: add ?fake=2026-12-17T10:00 to the web address to pretend it is that date and see the anniversary-day version. */
+var fakeOffset=0;
+(function(){var f=new URLSearchParams(location.search).get("fake");if(f){var d=new Date(f);if(!isNaN(d))fakeOffset=d-new Date()}})();
+function now(){return new Date(Date.now()+fakeOffset)}
+function ordinal(n){var r=n%100;if(r>=11&&r<=13)return n+"th";return n+({1:"st",2:"nd",3:"rd"}[n%10]||"th")}
+
+var rain=null,wasToday=null;
+function startRain(){
+  if(rain||reduce)return;
+  rain=setInterval(function(){
+    if(document.hidden)return;
+    var h=el("span","fall",["💜","💖","💕","❤️","✨"][Math.floor(Math.random()*5)]),dur=5+Math.random()*4;
+    h.style.left=(Math.random()*100)+"vw";h.style.fontSize=(16+Math.random()*20)+"px";h.style.animationDuration=dur+"s";
+    document.body.appendChild(h);setTimeout(function(){h.remove()},dur*1000);
+  },380);
+}
+function stopRain(){if(rain){clearInterval(rain);rain=null}}
+
+function setTitle(pre,post){
+  var t=$("title");t.textContent=pre+" ";
+  var n=el("span","name",HER);t.appendChild(n);
+  if(post)t.appendChild(document.createTextNode(post));
+}
+function tick(){
+  var st=new Date(DATE),n=now();
+  if(isNaN(st)||st>n){$("since").textContent="";$("total").textContent="";$("next").textContent="";setTitle("For you,","");return}
+  var yrs=n.getFullYear()-st.getFullYear();
+  var today=yrs>=1&&n.getMonth()===st.getMonth()&&n.getDate()===st.getDate();
+  if(today!==wasToday){
+    wasToday=today;
+    document.body.classList.toggle("today",today);
+    if(today){
+      setTitle("Happy "+ordinal(yrs)+" anniversary,","");
+      $("ann").textContent="🎉 Our "+ordinal(yrs)+" anniversary is today! 🎉";
+      startRain();
+    }else{
+      setTitle("For you,","");
+      stopRain();
+    }
+  }
+  var y=yrs,m=n.getMonth()-st.getMonth(),d=n.getDate()-st.getDate(),
+      h=n.getHours()-st.getHours(),mi=n.getMinutes()-st.getMinutes(),s=n.getSeconds()-st.getSeconds();
+  if(s<0){s+=60;mi--}
+  if(mi<0){mi+=60;h--}
+  if(h<0){h+=24;d--}
+  if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  var v=[[y,"year"],[m,"month"],[d,"day"],[h,"hour"],[mi,"minute"],[s,"second"]];
+  while(v.length>1&&v[0][0]===0)v.shift();
+  var parts=v.map(function(x){return "<b>"+x[0]+"</b> "+x[1]+(x[0]===1?"":"s")});
+  var last=parts.pop();
+  $("since").innerHTML="We've been together for "+(parts.length?parts.join(", ")+" and ":"")+last+".";
+  $("total").textContent=Math.floor((n-st)/864e5).toLocaleString()+" days so far.";
+  if(today){$("next").textContent=""}
+  else{
+    var t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),ty=n.getFullYear(),target=new Date(ty,st.getMonth(),st.getDate());
+    if(target<t0){ty++;target=new Date(ty,st.getMonth(),st.getDate())}
+    var left=Math.round((target-t0)/864e5),nth=ty-st.getFullYear();
+    $("next").textContent=left+(left===1?" day":" days")+" until our "+ordinal(nth)+" anniversary.";
+  }
+}
+tick();setInterval(tick,1000);
+
+/* Quiz: edit the questions here. a = number of the right answer (0 is the first). */
+var QUIZ = [
+  {q:"When did we first see each other?",o:["1 Nov 2025", "4 Jun 2025", "26 May 2025", "6 Aug 2025"],a:1},
+  {q:"When did we get together?",o:["1 Nov 2025", "23 Nov 2025", "17 Dec 2025", "25 Dec 2025"],a:2},
+  {q:"What was the chocolate I gave you on the 3rd day of talking?",o:["Kinder Bueno", "Hersheys", "Cadbury", "KitKat"],a:2},
+  {q:"What was the first movie we ever watched in cinemas?",o:["Spider-Man: Brand New Day", "The Backrooms", "Zootopia 2", "Kung Fu Soccer"],a:2},
+  {q:"What did you gift me on Valentine's Day?",o:["Cute foldable flower letter, Lego set along with stickers and chocolates", "Letter and a drawing", "Lots of plushies and chocolates", "A cute litols playlist"],a:0},
+  {q:"What happened during our first misunderstanding?",o:["You didn't message me first thinking it was bothering me", "You were overthinking that I was being dry", "I thought that I was annoying you", "I misspoke myself and gave you mixed signals"],a:3},
+  {q:"What is one thing I want to do the most with you?",o:["Travel the world together", "Hug and cuddle with each other while watching a movie", "Swim with you", "Build Legos together"],a:1},
+  {q:"What's the first part of you that caught my eye?",o:["Your smile", "Your eyes", "Your beauty", "Your hair"],a:2},
+  {q:"What do I hope the most for us in the future?",o:["We happi together", "We married", "We achieve our goals", "All of the above"],a:3},
+  {q:"Bonus question: Which nickname do you love the most from me?",bonus:true},
+  {q:"How much do I love you?",o:["A lot", "VERY MUCHHH", "More than you can ever imagine", "INFINITYYYYYY"],a:3}
+];
+var qi=0,qs=0,qdone=false;
+function qCount(upto){var n=0;for(var k=0;k<=upto&&k<QUIZ.length;k++){if(!QUIZ[k].bonus)n++}return n}
+function qShow(){
+  var d=QUIZ[qi];qdone=false;
+  $("qprog").textContent=d.bonus?"Bonus question":"Question "+qCount(qi)+" of "+qCount(QUIZ.length);
+  $("qq").textContent=d.q.replace("Bonus question: ","");$("qnote").textContent="";$("qnext").style.display="none";
+  var box=$("qopts");box.innerHTML="";
+  if(d.bonus){
+    var inp=document.createElement("input");inp.id="qtext";inp.className="qtext";inp.type="text";inp.maxLength=60;
+    inp.placeholder="Type your answer...";inp.setAttribute("aria-label","Your answer");box.appendChild(inp);
+    $("qnext").textContent="Send";$("qnext").style.display="inline-block";return;
+  }
+  d.o.forEach(function(txt,i){
+    var b=document.createElement("button");b.className="qopt";b.textContent=txt;
+    b.onclick=function(){qPick(i)};box.appendChild(b);
+  });
+}
+function qPick(i){
+  if(qdone)return;qdone=true;
+  var d=QUIZ[qi],bs=$("qopts").children;
+  for(var k=0;k<bs.length;k++){bs[k].disabled=true}
+  bs[d.a].classList.add("ok");
+  if(i===d.a){qs++;$("qnote").textContent="GUDJOB BEBE YOU A PRO!"}
+  else{bs[i].classList.add("no");$("qnote").textContent="Better luck next time :c"}
+  $("qnext").textContent=qi===QUIZ.length-1?"See my score":"Next";$("qnext").style.display="inline-block";
+}
+function qEnd(){
+  $("qprog").textContent="All done!";
+  $("qq").textContent="Your score";
+  var msg=qs===qCount(QUIZ.length)?"PERFECT BABY! You know me better than anyone 🥳💜":qs>=7?"SO GUDS! My one and only jollibaby 🥰":qs>=4?"Not bad, but we need more dates to study, honey.":"Hmm... we definitely need to spend more time together...";
+  $("qopts").innerHTML='<div class="qscore">'+qs+' / '+qCount(QUIZ.length)+'</div>';
+  $("qnote").textContent=msg;
+  $("qnext").textContent="Play again";$("qnext").style.display="inline-block";qi=-1;
+}
+$("quizBtn").onclick=function(){qi=0;qs=0;qOut=false;qShow();$("quiz").showModal()};
+$("qnext").onclick=function(){
+  if(qi===-1){qi=0;qs=0;qShow();return}
+  if(QUIZ[qi].bonus&&!qdone){
+    if(!$("qtext").value.trim()){$("qnote").textContent="Type something first :)";return}
+    qdone=true;$("qtext").disabled=true;$("qnote").textContent="Aww, I love that one too!";$("qnext").textContent="Next";return;
+  }
+  if(qi===QUIZ.length-1){qEnd()}else{qi++;qShow()}
+};
+$("qx").onclick=function(){$("quiz").close()};
+var qOut=false;
+$("quiz").addEventListener("pointerdown",function(e){
+  var r=this.getBoundingClientRect();
+  qOut=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;
+});
+$("quiz").addEventListener("click",function(){if(qOut){qOut=false;this.close()}});
+
+/* Bucket list: edit the lines below. Tick state is saved in each viewer's own browser. */
+var BUCKET_MINE = ["Go skiing with wifey", "Build a snowman with jollibaby", "Build big lego set with bebe girls", "Get PS/Gaming PC", "Witness Aurora with wifeyyy", "Learn more languages", "Learn martial art/self defense", "Learn how to cook many dishes", "Learn how to swim", "Go to night market with bebe", "Watch football with babyy", "Go to rainforest with me loves", "Create passive income"];
+var BUCKET_HERS = ["Go Switzerland w bebe", "Make gingerbread house w husby", "Play snowball fight meow", "experience four season with babe", "go water themepark with candy<3", "make a bakery/jewelry shop", "a proper date w baby", "Roadtrip with husby", "Get a house with bebe loves", "Make lots of art comissions", "learn survival skills", "bake w candy", "PETTTTTTTTTS", "hiking w lovey doves", "family picture (me n candy fam)", "own every type of gadget", "pet a capybara", "cinematic photos/vids w bebe"];
+(function(){
+  var done={};
+  try{done=JSON.parse(localStorage.getItem("bucket")||"{}")||{}}catch(e){}
+  function build(id,arr,pre,cid){
+    var ul=$(id);
+    function upd(){var n=0;arr.forEach(function(_,i){if(done[pre+i])n++});$(cid).textContent=n===arr.length?"all done! \uD83C\uDF89":n+" / "+arr.length+" done";$("p"+cid.slice(1)).style.width=(arr.length?n/arr.length*100:0)+"%"}
+    arr.forEach(function(txt,i){
+      var key=pre+i,li=document.createElement("li"),lb=document.createElement("label"),
+          cb=document.createElement("input"),sp=document.createElement("span");
+      cb.type="checkbox";cb.checked=!!done[key];sp.textContent=txt;
+      cb.onchange=function(){
+        if(cb.checked)done[key]=1;else delete done[key];
+        try{localStorage.setItem("bucket",JSON.stringify(done))}catch(e){}
+        if(cb.checked)burst(cb,["\uD83D\uDC9C","\u2728"],3);
+        upd();
+      };
+      lb.appendChild(cb);lb.appendChild(sp);li.appendChild(lb);ul.appendChild(li);
+    });
+    upd();
+  }
+  build("blMine",BUCKET_MINE,"m","cMine");build("blHers",BUCKET_HERS,"h","cHers");
+})();
+</script>
+</body>
+</html>
